@@ -6,7 +6,7 @@ Research notebooks accompanying:
 
 ## Scope
 
-This is a **selected notebook release**, not a complete reproduction package for all four datasets in the article. It includes XJTU and a three-seed MIT subset, **archived HUST paired CQRF/QRR exploratory notebooks (seeds 0–9; not validated against the published HUST averages)**, and a separate extended IBM Quantum hardware feasibility notebook. Main TJU simulations are not included.
+This is a **selected notebook release**, not a complete reproduction package for all four datasets in the article. It includes XJTU, all ten archived MIT paired seeds, uncapped transfer notebooks, **archived HUST paired CQRF/QRR exploratory notebooks (seeds 0–9; not validated against the published HUST averages)**, and a separate extended IBM Quantum hardware feasibility notebook. Main TJU simulations are not included.
 
 CQRF uses a fixed 10-qubit quantum reservoir (4 auxiliary + 6 processor qubits) to produce 57 measured features. Only the classical compact bottleneck readout (57 → 2 → 2 → 1; 125 trainable parameters) is trained. QRR is the recurrent baseline.
 
@@ -27,7 +27,11 @@ CQRF-Quantum-Battery-SOH/
     │   ├── CQRF_XJTU_10Seeds.ipynb
     │   └── QRR_XJTU_10Seeds.ipynb
     ├── mit/
+    │   ├── CQRF_QRR_MIT_Seed0.ipynb
+    │   ├── CQRF_QRR_MIT_Seeds1-3.ipynb
+    │   ├── CQRF_QRR_MIT_Seeds4-6.ipynb
     │   └── CQRF_QRR_MIT_Seeds7-9.ipynb
+    ├── transfer/                   # Uncapped LODO and single-source notebooks
     ├── hust/
     │   ├── README.md
     │   ├── CQRF_QRR_HUST_v3_Seeds0-2.ipynb
@@ -38,7 +42,31 @@ CQRF-Quantum-Battery-SOH/
         └── CQRF_IBM_QPU_Extended_150PerDataset.ipynb
 ```
 
-All notebook files are retained **without modifying any cells or saved outputs**. The HUST notebooks are an archived v3 experiment set, **not a validated numerical reproduction of the published HUST results**. The MIT 3-seed notebook and extended hardware run remain distinct from the paper's full ten-seed simulation and 50-sample-per-dataset QPU audit. See [experiment index](notebooks/README.md) and [reproducibility notes](docs/REPRODUCIBILITY.md).
+Historical notebook code and numerical outputs are preserved; newly recovered notebooks have an added provenance cell and unnecessary Colab authorship metadata removed. The HUST notebooks are an archived v3 experiment set, **not a validated numerical reproduction of the published HUST results**. The MIT notebook group now covers the full ten-seed simulation; the extended hardware run remains distinct from the paper's 50-sample-per-dataset QPU audit. See [experiment index](notebooks/README.md) and [reproducibility notes](docs/REPRODUCIBILITY.md).
+
+## December 2026 archival audit
+
+The original MIT experiment notebooks for **seeds 0–9** are now available. The ten paired seed records were recovered from four original result exports; recalculating the unweighted seed means gives CQRF **0.013085797** and QRR **0.015681916**, which round to the published Table 5 values of **0.0131** and **0.0157**. CQRF has lower MAPE in all ten archived MIT pairs. This is a saved-output aggregation check, not a fresh training run.
+
+| Published experiment | Archive | Numerical audit |
+|---|---|---|
+| MIT, Table 5 | [Seed 0](notebooks/mit/CQRF_QRR_MIT_Seed0.ipynb) · [Seeds 1–3](notebooks/mit/CQRF_QRR_MIT_Seeds1-3.ipynb) · [Seeds 4–6](notebooks/mit/CQRF_QRR_MIT_Seeds4-6.ipynb) · [Seeds 7–9](notebooks/mit/CQRF_QRR_MIT_Seeds7-9.ipynb) | All 10 paired seed rows; published MAPE matches at four-decimal precision |
+| Transfer, Table 9, With-Qt | [Uncapped LODO + single-source notebook](notebooks/transfer/CQRF_QRR_LODO_SingleSource_WithQt.ipynb) | Saved macro MAPE 0.1395 / 0.1415 (LODO), 0.1476 / 0.1482 (single-source); compatible with the paper's rounded scores |
+| Transfer, Table 9, No-Qt | [Uncapped LODO notebook](notebooks/transfer/CQRF_QRR_LODO_NoQt.ipynb) | Saved macro MAPE 0.1711 / 0.1881, equivalent to 82.89% / 81.19%; matches reported 82.9% / 81.2% |
+
+[MIT paired seed CSV](results/mit/MIT_paired_seed_results_0_9.csv) · [Offline audit script](scripts/audit_mit_results.py) · [Detailed research guide](docs/RESEARCH_GUIDE.md)
+
+Run `python scripts/audit_mit_results.py` from the repository root to verify the MIT MAPE aggregates without training or quantum hardware.
+
+### Published headline results (article values, not newly executed)
+
+| Measure | CQRF + CBR | QRR + CBR |
+|---|---:|---:|
+| Four-dataset macro MAPE | 0.0172 | 0.0265 |
+| Four-dataset macro RMSE | 0.0188 | 0.0290 |
+| Trainable readout parameters | 125 | 125 |
+
+CQRF reduces macro MAPE by approximately 35.1% against the matched internal recurrent baseline; it has lower MAPE in 9 of 11 matched context-level aggregates. The published hardware study is an unmitigated feasibility audit, not a quantum advantage demonstration.
 
 ## Architecture (released XJTU CQRF + CBR implementation)
 
@@ -73,13 +101,13 @@ flowchart TD
 
 **Implementation pointers.** In the released XJTU notebooks, see `CoupledQuantumReservoirFeatures10q` for the CQRF circuit, `QuantumRecurrentReservoir10q` for the QRR baseline, and `TinyMLP2Readout` for the trainable CBR. These are currently defined inside the notebooks, not exported as a pip-installable library.
 
-## Notebooks
+## Earlier notebook release and additional archives
 
 | Notebook | Contents | Scope |
 |---|---|---|
 | `notebooks/xjtu/CQRF_XJTU_10Seeds.ipynb` | CQRF + CBR, XJTU | 10 readout seeds; batch-wise leave-one-cell-out evaluation |
 | `notebooks/xjtu/QRR_XJTU_10Seeds.ipynb` | QRR + CBR, XJTU | 10 readout seeds; matched batch-wise evaluation |
-| `notebooks/mit/CQRF_QRR_MIT_Seeds7-9.ipynb` | Paired CQRF + CBR and QRR + CBR, MIT | Seeds 7, 8, and 9; a subset of the paper's 10-seed evaluation |
+| [`notebooks/mit/`](notebooks/mit/) | Paired CQRF + CBR and QRR + CBR, MIT | Four notebooks covering seeds 0–9; saved aggregate matches published MAPE |
 | [`notebooks/hust/`](notebooks/hust/) | Four archived HUST paired CQRF + CBR / QRR + CBR notebooks | Seeds 0–9 configured across files; saved results include reused/skipped seeds; **published HUST metrics not independently reproduced** |
 | `notebooks/hardware/CQRF_IBM_QPU_Extended_150PerDataset.ipynb` | Real IBM hardware CQRF feature inference | Original notebook covers **MIT, HUST, and TJU**, 150 samples **per dataset**; this repository highlights the MIT portion. QRR was **not** run on QPU. |
 
@@ -91,8 +119,8 @@ MAPE is reported on the original fractional scale (lower is better). The noteboo
 |---|---|---:|---:|---|
 | XJTU | CQRF + CBR | 0.0188 | 0.018741 | Small discrepancy; **not** identical at four-decimal rounding precision |
 | XJTU | QRR + CBR | 0.0203 | 0.020225 | Small discrepancy; not identical at four-decimal rounding precision |
-| MIT | CQRF + CBR | 0.0131 | 0.013200 | 3-seed subset (7–9), not published 10-seed mean |
-| MIT | QRR + CBR | 0.0157 | 0.015203 | 3-seed subset (7–9), not published 10-seed mean |
+| MIT | CQRF + CBR | 0.0131 | 0.013085797 | 10-seed archive; matches published rounding |
+| MIT | QRR + CBR | 0.0157 | 0.015681916 | 10-seed archive; matches published rounding |
 | HUST | CQRF + CBR | 0.0221 | Not verified | Four v3 archives contain partial/reused results and require protocol/aggregate reconciliation |
 | HUST | QRR + CBR | 0.0501 | Not verified | Archived v3 QRR results differ materially from the published mean |
 
@@ -133,6 +161,8 @@ Please cite the published article when using this repository. Machine-readable c
 See [`LICENSE`](LICENSE) for the proposed permissive code license. Confirm that both code contributors/rightsholders approve this license before publishing. Battery datasets and IBM hardware services retain their own terms.
 
 ## Reproducibility limitations
+
+- The located uncapped No-Qt single-source notebook has different macro MAPE values (0.1923/0.2227) than the paper implies (approximately 0.185/0.205); it was not included as an exact match. Other candidate HUST/TJU and hardware notebooks require further reconciliation.
 
 - Selected experiments only; not an exhaustive release for every table in the article. The four HUST notebooks are **archival exploratory artifacts**, not a validated reproduction of HUST Table 5.
 - Preprocessed data, quantum feature caches, and model weights may be required but are not included.
