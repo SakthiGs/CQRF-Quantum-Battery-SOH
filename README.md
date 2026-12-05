@@ -4,6 +4,12 @@ Research notebooks accompanying:
 
 > S. P. Gunasekar and P. K. Rangarajan, **“Coupled Quantum Reservoir Features for Multi-Chemistry Battery State-of-Health Estimation,”** *IEEE Access*, vol. 14, pp. 132697–132718, 2026. DOI: [10.1109/ACCESS.2026.3727788](https://doi.org/10.1109/ACCESS.2026.3727788).
 
+## Architecture and simulation video
+
+[![Watch the CQRF simulation video](https://img.youtube.com/vi/eZTHeFHSUXI/hqdefault.jpg)](https://youtu.be/eZTHeFHSUXI)
+
+[Watch the CQRF simulation video on YouTube](https://youtu.be/eZTHeFHSUXI). This visualization complements the architecture description and the published paper; it is not an independent experimental validation.
+
 ## Scope
 
 This is a **selected notebook release**, not a complete reproduction package for all four datasets in the article. It includes XJTU, all ten archived MIT paired seeds, uncapped transfer notebooks, **archived HUST paired CQRF/QRR exploratory notebooks (seeds 0–9; not validated against the published HUST averages)**, and a separate extended IBM Quantum hardware feasibility notebook. Main TJU simulations are not included.
