@@ -1,17 +1,16 @@
 # Experiment notebook index
 
-These are **archived research notebooks**, not a fully turnkey reproduction package. They retain their original code and saved outputs, including absolute Google Drive paths that need external input artifacts.
+This is an archived notebook release, not a fully turnkey reproduction package. Original code and numerical outputs are preserved; newly recovered notebooks have provenance cells. Historical paths and external artifacts remain necessary for execution.
 
-| Location | What it contains | Published-paper relationship |
+| Notebook | Paper relationship | Audit |
 |---|---|---|
-| [`xjtu/CQRF_XJTU_10Seeds.ipynb`](xjtu/CQRF_XJTU_10Seeds.ipynb) | XJTU CQRF+CBR, batches 1–6 | Ten readout seeds, within-batch leave-one-cell-out |
-| [`xjtu/QRR_XJTU_10Seeds.ipynb`](xjtu/QRR_XJTU_10Seeds.ipynb) | Matched recurrent QRR+CBR | Ten readout seeds, within-batch leave-one-cell-out |
-| [`mit/CQRF_QRR_MIT_Seeds7-9.ipynb`](mit/CQRF_QRR_MIT_Seeds7-9.ipynb) | Paired MIT CQRF/QRR | **Only seeds 7, 8 and 9** of published ten-seed simulation |
-| [`hust/`](hust/) | Four archived HUST paired CQRF/QRR notebooks | Configured seed ranges 0–2, 3–5, 6–7, 8–9; **incomplete/reused saved run outputs and unverified published-paper agreement** |
-| [`hardware/CQRF_IBM_QPU_Extended_150PerDataset.ipynb`](hardware/CQRF_IBM_QPU_Extended_150PerDataset.ipynb) | IBM QPU extension with MIT/HUST/TJU code | **150 samples per dataset**, not published 50 per dataset; hardware calls opt-in |
+| [XJTU CQRF](xjtu/CQRF_XJTU_10Seeds.ipynb) · [QRR](xjtu/QRR_XJTU_10Seeds.ipynb) | Table 5, batch-wise LOO | Ten readout seeds; near but not exact paper rounding |
+| [MIT seed 0](mit/CQRF_QRR_MIT_Seed0.ipynb) · [1–3](mit/CQRF_QRR_MIT_Seeds1-3.ipynb) · [4–6](mit/CQRF_QRR_MIT_Seeds4-6.ipynb) · [7–9](mit/CQRF_QRR_MIT_Seeds7-9.ipynb) | Table 5 | All ten paired seeds; [CSV](../results/mit/MIT_paired_seed_results_0_9.csv) means match published MAPE |
+| [With-Qt transfer](transfer/CQRF_QRR_LODO_SingleSource_WithQt.ipynb) | Table 9, uncapped LODO and single-source | Saved macro MAPE compatible with paper's rounded scores |
+| [No-Qt LODO](transfer/CQRF_QRR_LODO_NoQt.ipynb) | Table 9, uncapped LODO | Both macro scores match published precision |
+| [HUST exploratory archives](hust/) | Earlier paired v3 experiments | Configured seeds 0–9; saved outcomes incomplete/reused; not validated against published HUST |
+| [Extended IBM hardware](hardware/CQRF_IBM_QPU_Extended_150PerDataset.ipynb) | Separate experiment | 150 samples per dataset, not the paper's 50 per dataset |
 
-See [dataset sources and dependencies](../docs/DATA.md), [reproducibility notes](../docs/REPRODUCIBILITY.md) and the [published paper](https://doi.org/10.1109/ACCESS.2026.3727788).
+The original No-Qt single-source candidate, main TJU runs, and the published 50-sample-per-dataset QPU notebook are not newly released here because exact provenance and numerical agreement remain unresolved. No training was rerun for the December audit.
 
-**Scope of release:** Four HUST v3 paired notebooks have been added **as exploratory archives, not as verified HUST publication reproductions**. TJU main simulation notebooks and the remaining seven MIT seeds have not been moved into this public repository. Archived outputs are not evidence that experiments can be rerun end-to-end. Raw datasets, processed caches and trained checkpoints are not redistributed.
-
-**Safety:** In the QPU notebook, `RUN_QPU = False` by default. IBM credentials are not part of this release.
+See [research guide](../docs/RESEARCH_GUIDE.md), [data](../docs/DATA.md), [audit status](../docs/REPRODUCIBILITY.md), and the [published paper](https://doi.org/10.1109/ACCESS.2026.3727788). Keep hardware calls disabled unless explicitly authorized; no account credentials belong in the repository.
