@@ -8,7 +8,11 @@ Both XJTU notebooks were written for Google Colab and reference the original pro
 
 ## MIT simulated comparison
 
-The paired MIT notebook uses seeds 7–9 and expects processed MIT cell data and locally saved experiment artifacts. It is **not** a complete standalone ten-seed reproduction of the published MIT mean.
+The four paired MIT notebooks cover seeds 0–9, with archived seed metrics in `results/mit/MIT_paired_seed_results_0_9.csv`. The MAPE aggregate matches the paper at published precision; processed MIT cell data and other local artifacts are still required for execution.
+
+## Cross-dataset transfer
+
+The archived uncapped transfer notebooks expect exported five-dimensional cycle summaries, feature caches, and external project modules. These assets have not been independently reconstructed here. Per-dataset normalization uses unlabeled target-domain statistics, so this is not strict zero-shot generalization.
 
 ## MIT IBM hardware
 
@@ -36,7 +40,7 @@ The source datasets above are **raw upstream data**, not necessarily the already
 ### Published evaluation protocol to cite
 
 - XJTU: six batches, leave-one-cell-out evaluation within each batch, first five cycles excluded for matched CQRF/QRR comparison; ten readout seeds.
-- MIT: cell-disjoint 60/20/20 train/validation/test split; published mean over ten seeds. Released paired notebook covers only seeds 7, 8 and 9.
+- MIT: cell-disjoint 60/20/20 train/validation/test split; published mean over ten seeds. Released paired notebooks cover seeds 0–9.
 - MIT QPU notebook: an **extended** 150-MIT-sample run distinct from the published hardware audit (50 samples each for MIT, HUST and TJU).
 
 For a fully runnable future release, provide an explicit input manifest giving the original filename, relative path, generation/preprocessing instructions, array shapes, hash and license for each required artifact. Do not include proprietary or credential-bearing IBM account state.
